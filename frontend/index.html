@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeStays - Your Perfect Getaway</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" xintegrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/690a492530.js" crossorigin="anonymous"></script>
+    
+    <style>
+        /* --- Embedded CSS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --neon-blue: #00BFFF;
+            --dark-bg: #0a0a0a;
+            --light-text: #f0f0f0;
+            --card-bg: rgba(20, 20, 30, 0.7);
+            --border-color: rgba(0, 191, 255, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--light-text);
+            background: linear-gradient(270deg, #000000, #001f3f, #00BFFF);
+            background-size: 800% 800%;
+            animation: gradientAnimation 25s ease infinite;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 15px;
+            will-change: opacity, transform;
+        }
+
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .navbar-brand.text-logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--neon-blue) !important;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--light-text) !important;
+            margin: 0 10px;
+            transition: color 0.3s, text-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            color: var(--neon-blue) !important;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .home-h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.7);
+        }
+
+        .home-p1 {
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--neon-blue);
+            border-color: var(--neon-blue);
+            color: var(--dark-bg);
+        }
+
+        .btn-primary-custom:hover {
+            background-color: transparent;
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .btn-secondary-custom {
+            background-color: transparent;
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: var(--neon-blue);
+            color: var(--dark-bg);
+        }
+
+        .section-heading {
+            color: var(--light-text);
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        .section-subheading {
+            color: var(--neon-blue);
+            font-weight: 400;
+            font-size: 1.1rem;
+        }
+
+        .card-custom {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            will-change: transform;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .card-custom .card-title {
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card-custom .card-text {
+            color: var(--light-text);
+            font-weight: 300;
+        }
+
+        .card-explore {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            will-change: transform;
+        }
+
+        .card-explore:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.2);
+        }
+
+        .card-explore .card-title {
+            color: var(--light-text);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .card-explore .card-link {
+            color: var(--neon-blue);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .card-explore .card-link:hover {
+            color: var(--light-text);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        .info-icon {
+            font-size: 6rem;
+            color: var(--neon-blue);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .info-text {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .modal-content {
+            background-color: #0d1a26;
+            border: 1px solid var(--border-color);
+            color: var(--light-text);
+            border-radius: 15px;
+        }
+
+        .modal-header, .modal-footer {
+            border-bottom: 1px solid var(--border-color);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .modal-title { color: var(--neon-blue); }
+        .close { color: var(--light-text); text-shadow: none; opacity: 0.9; }
+
+        .follow-us-icon-container {
+            background: linear-gradient(145deg, var(--neon-blue), #0077b6);
+            width: 60px; height: 60px; border-radius: 50%;
+            margin: 0 15px; display: flex; justify-content: center; align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .follow-us-icon-container:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .icon { color: var(--dark-bg); font-size: 28px; }
+        
+        .footer-brand {
+             font-weight: 700; font-size: 2rem; color: var(--light-text);
+            text-shadow: 0 0 5px var(--neon-blue); margin-top: 2rem;
+        }
+
+        .footer-email { color: var(--light-text); font-weight: 600; }
+        .footer-address { color: var(--light-text); font-weight: 300; font-size: 0.9rem; }
+
+        .page-section.active { animation: fadeInAnimation 0.7s ease-out forwards; }
+        .page-section.is-exiting { animation: fadeOutAnimation 0.5s ease-in forwards; }
+
+        @keyframes fadeInAnimation {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOutAnimation {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+        
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .form-control {
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            color: var(--light-text);
+            border-radius: 25px;
+            padding: 12px 20px;
+        }
+        .form-control:focus {
+            background-color: rgba(0,0,0,0.5);
+            color: var(--light-text);
+            box-shadow: 0 0 10px var(--neon-blue);
+            border-color: var(--neon-blue);
+        }
+        .form-control[readonly] {
+            background-color: rgba(0,0,0,0.3);
+            opacity: 0.7;
+        }
+        .form-control::placeholder {
+            color: rgba(240, 240, 240, 0.6);
+        }
+        
+        .login-toggle-link {
+            color: var(--neon-blue);
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .login-toggle-link:hover {
+            text-decoration: underline;
+        }
+        
+        .dashboard-sidebar {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+        .dashboard-nav-vertical .nav-link {
+            color: var(--light-text) !important;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: 500;
+        }
+        .dashboard-nav-vertical .nav-link i {
+            margin-right: 15px;
+            width: 20px; /* To align text */
+            text-align: center;
+        }
+        .dashboard-nav-vertical .nav-link:hover {
+            background-color: rgba(0, 191, 255, 0.1);
+            color: var(--neon-blue) !important;
+        }
+        .dashboard-nav-vertical .nav-link.active {
+            background-color: var(--neon-blue);
+            color: var(--dark-bg) !important;
+            text-shadow: none;
+        }
+
+        .dashboard-content {
+            display: none;
+        }
+        .dashboard-content.active {
+            display: block;
+            animation: fadeInAnimation 0.5s ease-out;
+        }
+        .dashboard-content.is-exiting {
+            animation: fadeOutAnimation 0.4s ease-in forwards;
+        }
+        
+        .table-dark-custom {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .table-dark-custom th {
+            background-color: rgba(10, 10, 10, 0.8);
+            border-bottom: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+        .table-dark-custom td {
+            color: var(--light-text);
+        }
+        .table-dark-custom td, .table-dark-custom th {
+             border-top: 1px solid var(--border-color);
+        }
+
+        .hotel-gallery img {
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        .amenity-icon {
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            margin-right: 10px;
+        }
+        
+        .summary-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        @media (max-width: 991px) {
+            .dashboard-sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .home-h1 { font-size: 2.5rem; }
+            .section-heading { font-size: 2rem; }
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-logo nav-link" data-target="#sectionhome">
+                <i class="fas fa-home"></i> HomeStays
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link main-nav" data-target="#sectionhome">Home</a>
+                    <a class="nav-link main-nav" data-target="#sectionaboutus">Why Us?</a>
+                    <a class="nav-link main-nav" data-target="#sectionexplore">Explore</a>
+                    <a class="nav-link main-nav" data-target="#sectionoffers">Offers</a>
+                    <a class="nav-link main-nav" data-target="#sectionfollow">Follow Us</a>
+                    <a class="nav-link" id="dashboard-nav-link" data-target="#sectiondashboard" style="display: none;">Dashboard</a>
+                    <a class="nav-link" id="logout-link" style="display: none;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========= MAIN SECTIONS ========= -->
+    <div id="main-content">
+        <section id="sectionhome" class="page-section text-center">
+            <div>
+                <h1 class="home-h1 mb-3">Live In A Place Where You Feel Home</h1>
+                <p class="home-p1 mb-4">Enjoy Your Home Stays</p>
+                <div>
+                    <button class="btn btn-primary-custom auth-trigger">View Hotels</button>
+                    <button class="btn btn-secondary-custom auth-trigger">Book Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sectionaboutus" class="page-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-heading">Why Us?</h2>
+                    <p class="section-subheading">Reasons For Choosing HomeStays</p>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-lg-4 mb-4">
+                        <div class="card h-100 card-custom"><div class="card-body text-center"><i class="fas fa-hotel card-icon"></i><h3 class="card-title">Wide Range of Properties</h3><p class="card-text">From cozy hotels to spacious private properties, we offer a diverse selection to suit every traveler's needs and budget.</p></div></div>
+                    </div>
+                    <div class="col-12 col-lg-4 mb-4">
+                        <div class="card h-100 card-custom"><div class="card-body text-center"><i class="fas fa-calendar-check card-icon"></i><h3 class="card-title">Seamless Booking Experience</h3><p class="card-text">Enjoy a smooth, hassle-free booking process with our intuitive interface and secure payment options.</p></div></div>
+                    </div>
+                    <div class="col-12 col-lg-4 mb-4">
+                        <div class="card h-100 card-custom"><div class="card-body text-center"><i class="fas fa-shield-alt card-icon"></i><h3 class="card-title">Trusted and Verified Hosts</h3><p class="card-text">Your safety and comfort are our priority. All properties are verified, with trusted hosts and transparent reviews.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sectionexplore" class="page-section">
+             <div class="container">
+                <div class="text-center mb-5"><h2 class="section-heading">Explore Your Stays</h2><p class="section-subheading">Discover Our Range of Rooms</p></div>
+                <div class="row">
+                    <div class="col-12 col-md-6 col-lg-4 mb-4"><div class="card card-explore h-100"><h5 class="card-title">Single Bed Rooms</h5><a href="#" class="card-link auth-trigger">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-4"><div class="card card-explore h-100"><h5 class="card-title">Double Bed Rooms</h5><a href="#" class="card-link auth-trigger">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-4"><div class="card card-explore h-100"><h5 class="card-title">Couple Bed Rooms</h5><a href="#" class="card-link auth-trigger">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-4"><div class="card card-explore h-100"><h5 class="card-title">Suite Rooms</h5><a href="#" class="card-link auth-trigger">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-4"><div class="card card-explore h-100"><h5 class="card-title">Business Class Rooms</h5><a href="#" class="card-link auth-trigger">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-4"><div class="card card-explore h-100"><h5 class="card-title">Family Rooms</h5><a href="#" class="card-link auth-trigger">Explore <i class="fas fa-arrow-right"></i></a></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sectionoffers" class="page-section">
+            <div class="container text-center"><i class="fas fa-gift info-icon"></i><h2 class="section-heading">A Surprise For You</h2><p class="info-text">Thank you for being a valuable customer. We have a special gift waiting for you!</p><div class="mt-4"><button type="button" class="btn btn-primary-custom" data-toggle="modal" data-target="#giftModal">Redeem Now</button></div></div>
+        </section>
+        
+        <footer id="sectionfollow" class="page-section">
+            <div class="container text-center"><h2 class="section-heading">Follow Us</h2><div class="d-flex flex-row justify-content-center my-4"><div class="follow-us-icon-container"><i class="fab fa-twitter icon"></i></div><div class="follow-us-icon-container"><i class="fab fa-instagram icon"></i></div><div class="follow-us-icon-container"><i class="fab fa-facebook icon"></i></div></div><h3 class="footer-brand"><i class="fas fa-home"></i> HomeStays</h3><p class="footer-email mt-3">contact@homestaysvisit.com</p><p class="footer-address">Opp. Vester Building, Mangalore, Karnataka, India.</p></div>
+        </footer>
+    </div>
+
+    <!-- ========= FUNCTIONAL SECTIONS (Initially Hidden) ========= -->
+    <div id="functional-content">
+        <section id="sectionlogin" class="page-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 login-container">
+                        <div class="card-custom">
+                            <div id="login-form">
+                                <h2 class="section-heading text-center">Login</h2>
+                                <form>
+                                    <div class="form-group"><input type="email" class="form-control" placeholder="Email Address" required></div>
+                                    <div class="form-group"><input type="password" class="form-control" placeholder="Password" required></div>
+                                    <button type="submit" class="btn btn-primary-custom btn-block simulated-login">Login</button>
+                                </form>
+                                <p class="text-center mt-3">Don't have an account? <span class="login-toggle-link" id="show-signup">Sign Up</span></p>
+                            </div>
+                            <div id="signup-form" style="display: none;">
+                                <h2 class="section-heading text-center">Sign Up</h2>
+                                <form>
+                                    <div class="form-group"><input type="text" class="form-control" placeholder="Full Name" required></div>
+                                    <div class="form-group"><input type="email" class="form-control" placeholder="Email Address" required></div>
+                                    <div class="form-group"><input type="password" class="form-control" placeholder="Create Password" required></div>
+                                    <button type="submit" class="btn btn-primary-custom btn-block simulated-login">Create Account</button>
+                                </form>
+                                <p class="text-center mt-3">Already have an account? <span class="login-toggle-link" id="show-login">Login</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sectiondashboard" class="page-section">
+            <div class="container">
+                <h2 id="dashboard-greeting" class="section-heading mb-5 text-center">Hello, Guest</h2>
+                <div class="row">
+                    <!-- Sidebar -->
+                    <div class="col-lg-3">
+                        <div class="dashboard-sidebar">
+                            <ul class="nav flex-column dashboard-nav-vertical">
+                                <li class="nav-item"><a class="nav-link active" data-dashboard="hotels" href="#"><i class="fas fa-hotel"></i> Hotels</a></li>
+                                <li class="nav-item"><a class="nav-link" data-dashboard="mybookings" href="#"><i class="fas fa-briefcase"></i> My Bookings</a></li>
+                                <li class="nav-item"><a class="nav-link" data-dashboard="specialoffers" href="#"><i class="fas fa-tags"></i> Special Offers</a></li>
+                                <li class="nav-item"><a class="nav-link" data-dashboard="myprofile" href="#"><i class="fas fa-user-circle"></i> My Profile</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Main Content -->
+                    <div class="col-lg-9">
+                        <div id="dashboard-hotels" class="dashboard-content active">
+                            <div class="card-custom mb-4">
+                                <input type="text" class="form-control" placeholder="Search for hotels in Mumbai, Udaipur, Rishikesh...">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-4"><div class="card-custom h-100"><h5>The Taj Palace, Mumbai</h5><p>Iconic luxury with views of the Gateway of India.</p><p class="text-white"><strong>₹22,000</strong> / night</p><button class="btn btn-sm btn-secondary-custom view-hotel-details">Book Now</button></div></div>
+                                <div class="col-md-6 mb-4"><div class="card-custom h-100"><h5>The Leela Palace, Udaipur</h5><p>Regal experience by the serene Lake Pichola.</p><p class="text-white"><strong>₹35,000</strong> / night</p><button class="btn btn-sm btn-secondary-custom view-hotel-details">Book Now</button></div></div>
+                                <div class="col-md-6 mb-4"><div class="card-custom h-100"><h5>Ananda in the Himalayas</h5><p>A spiritual wellness retreat in Rishikesh.</p><p class="text-white"><strong>₹48,000</strong> / night</p><button class="btn btn-sm btn-secondary-custom view-hotel-details">Book Now</button></div></div>
+                            </div>
+                        </div>
+                        
+                        <div id="dashboard-mybookings" class="dashboard-content">
+                             <div class="table-responsive"><table class="table table-dark-custom text-center"><thead><tr><th>Hotel</th><th>Dates</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>The Taj Palace, Mumbai</td><td>25 Oct - 28 Oct</td><td><span class="badge badge-success">Upcoming</span></td><td><a href="#" class="btn btn-sm btn-outline-light">Manage</a></td></tr><tr><td>The Leela Palace, Udaipur</td><td>15 Aug - 20 Aug</td><td><span class="badge badge-secondary">Completed</span></td><td><a href="#" class="btn btn-sm btn-outline-light">Rebook</a></td></tr><tr><td>Ananda in the Himalayas</td><td>01 Dec - 05 Dec</td><td><span class="badge badge-danger">Canceled</span></td><td><a href="#" class="btn btn-sm btn-outline-light">Book Again</a></td></tr></tbody></table></div>
+                        </div>
+
+                        <div id="dashboard-specialoffers" class="dashboard-content">
+                            <div class="row">
+                                <div class="col-md-6 mb-4"><div class="card-custom h-100"><h5><i class="fas fa-plane-departure text-primary"></i> Early Bird Discount</h5><p>Book 30 days in advance and get 20% off your stay.</p><p class="text-warning">Expires in: 5 days</p><button class="btn btn-sm btn-secondary-custom">Claim Offer</button></div></div>
+                                <div class="col-md-6 mb-4"><div class="card-custom h-100"><h5><i class="fas fa-glass-cheers text-success"></i> Weekend Getaway</h5><p>Special package for 2 nights, includes breakfast and a spa voucher.</p><button class="btn btn-sm btn-secondary-custom">Claim Offer</button></div></div>
+                            </div>
+                        </div>
+                        
+                        <div id="dashboard-myprofile" class="dashboard-content">
+                            <div class="card-custom">
+                                <div class="text-center mb-4">
+                                    <img src="https://placehold.co/100x100/000000/00BFFF?text=DU" class="rounded-circle">
+                                </div>
+                                <form><div class="form-group"><label>Full Name</label><input type="text" class="form-control" value="Demo User"></div><div class="form-group"><label>Email Address</label><input type="email" class="form-control" value="demo@homestays.com" readonly></div><div class="form-group"><label>Change Password</label><input type="password" class="form-control" placeholder="New Password"></div><button type="submit" class="btn btn-primary-custom">Save Changes</button></form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sectionhoteldetails" class="page-section">
+            <div class="container">
+                <button class="btn btn-sm btn-outline-light mb-4 back-to-dashboard"><i class="fas fa-arrow-left"></i> Back to Hotels</button>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h2 class="section-heading">The Taj Palace, Mumbai</h2>
+                        <div class="hotel-gallery row">
+                            <div class="col-12"><img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7207?q=80&w=1974&auto=format&fit=crop" class="w-100"></div>
+                            <div class="col-4"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=2070&auto=format&fit=crop" class="w-100"></div>
+                            <div class="col-4"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=2070&auto=format&fit=crop" class="w-100"></div>
+                            <div class="col-4"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=1949&auto=format&fit=crop" class="w-100"></div>
+                        </div>
+                        <h4 class="mt-4">Description</h4>
+                        <p>Experience unparalleled luxury at The Taj Palace, an iconic hotel in the heart of Mumbai. Overlooking the majestic Gateway of India, this architectural marvel offers a blend of rich history and modern comfort. Indulge in world-class service and exquisite dining options for an unforgettable stay.</p>
+                        <h4 class="mt-4">Amenities</h4>
+                        <div class="row">
+                            <div class="col-md-6"><p><i class="fas fa-wifi amenity-icon"></i> High-Speed Wi-Fi</p></div>
+                            <div class="col-md-6"><p><i class="fas fa-swimming-pool amenity-icon"></i> Sea-view Pool</p></div>
+                            <div class="col-md-6"><p><i class="fas fa-spa amenity-icon"></i> Jiva Spa & Wellness</p></div>
+                            <div class="col-md-6"><p><i class="fas fa-utensils amenity-icon"></i> Award-winning Restaurants</p></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="summary-card">
+                            <h4>Book Your Stay</h4>
+                            <p class="h5 text-white"><strong>₹22,000</strong> / night</p>
+                            <hr style="border-color: var(--border-color);">
+                            <form id="booking-form">
+                                <div class="form-group"><label>Check-in</label><input type="date" class="form-control" required></div>
+                                <div class="form-group"><label>Check-out</label><input type="date" class="form-control" required></div>
+                                <div class="form-group"><label>Guests</label><input type="number" class="form-control" value="2" min="1" max="4"></div>
+                                <button type="submit" class="btn btn-primary-custom btn-block">Proceed to Checkout</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sectioncheckout" class="page-section">
+            <div class="container">
+                 <button class="btn btn-sm btn-outline-light mb-4" id="checkout-back-button"><i class="fas fa-arrow-left"></i> Back to Details</button>
+                <div class="row">
+                    <div class="col-lg-7">
+                        <h2 class="section-heading">Secure Checkout</h2>
+                        <div class="card-custom">
+                            <h4>Payment Details</h4>
+                            <form id="payment-form">
+                                <div class="form-group"><label>Cardholder Name</label><input type="text" class="form-control" required></div>
+                                <div class="form-group"><label>Card Number</label><input type="text" class="form-control" placeholder="**** **** **** ****" required></div>
+                                <div class="row">
+                                    <div class="col-md-6 form-group"><label>Expiry Date</label><input type="text" class="form-control" placeholder="MM/YY" required></div>
+                                    <div class="col-md-6 form-group"><label>CVV</label><input type="text" class="form-control" placeholder="***" required></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary-custom btn-block">Pay Now & Confirm Booking</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="summary-card">
+                            <h4>Booking Summary</h4>
+                            <h5>The Taj Palace, Mumbai</h5>
+                            <p><i class="fas fa-calendar-alt"></i> <strong>Dates:</strong> Oct 25 - Oct 28 (3 nights)</p>
+                            <p><i class="fas fa-users"></i> <strong>Guests:</strong> 2</p>
+                            <hr style="border-color: var(--border-color);">
+                            <div class="d-flex justify-content-between"><p>3 nights x ₹22,000</p> <p>₹66,000</p></div>
+                            <div class="d-flex justify-content-between"><p>Taxes & GST</p> <p>₹11,880</p></div>
+                            <hr style="border-color: var(--border-color);">
+                            <div class="d-flex justify-content-between"><h5 class="text-white">Total</h5> <h5 class="text-white">₹77,880</h5></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sectionconfirmation" class="page-section text-center">
+            <div>
+                <i class="fas fa-check-circle info-icon text-success"></i>
+                <h1 class="section-heading">Booking Confirmed!</h1>
+                <p class="info-text">Your booking at The Taj Palace, Mumbai is complete. A confirmation email has been sent to demo@homestays.com.</p>
+                <p><strong>Booking ID:</strong> HS-12345678</p>
+                <div class="mt-4">
+                    <button class="btn btn-primary-custom" id="view-my-bookings">View My Bookings</button>
+                    <button class="btn btn-secondary-custom" id="book-another-stay">Book Another Stay</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Gift Modal -->
+    <div class="modal fade" id="giftModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Your Gift Voucher</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body text-center"><i class="fas fa-ticket-alt info-icon" style="font-size: 5rem;"></i><h3 class="mt-3">30% OFF</h3><p>Enjoy 30% off on your next booking!</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary-custom" data-dismiss="modal">Close</button></div></div></div></div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" xintegrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" xintegrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" xintegrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const allSections = document.querySelectorAll('.page-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const authTriggers = document.querySelectorAll('.auth-trigger');
+            const simulatedLoginButtons = document.querySelectorAll('.simulated-login');
+            const dashboardNavLink = document.getElementById('dashboard-nav-link');
+            const logoutLink = document.getElementById('logout-link');
+            
+            let isTransitioning = false;
+            let isLoggedIn = false;
+
+            function showSection(targetId, isInstant = false) {
+                if (isTransitioning) return;
+                isTransitioning = true;
+
+                const targetSection = document.querySelector(targetId);
+                if (!targetSection) {
+                    isTransitioning = false;
+                    return;
+                }
+                
+                const currentActiveSection = document.querySelector('.page-section.active');
+
+                if (currentActiveSection) {
+                    if (isInstant) {
+                        currentActiveSection.classList.remove('active');
+                        currentActiveSection.style.display = 'none';
+                    } else {
+                        currentActiveSection.classList.add('is-exiting');
+                    }
+                }
+
+                const transitionEnd = () => {
+                    if (currentActiveSection) {
+                        currentActiveSection.style.display = 'none';
+                        currentActiveSection.classList.remove('active', 'is-exiting');
+                    }
+                    targetSection.style.display = 'flex';
+                    targetSection.classList.add('active');
+
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    const newActiveNavLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+                    newActiveNavLink?.classList.add('active');
+                    
+                    window.scrollTo(0, 0);
+                    isTransitioning = false;
+                };
+                
+                if(isInstant) transitionEnd();
+                else setTimeout(transitionEnd, 500);
+            }
+
+            function updateNavForLoginState() {
+                const mainNavs = document.querySelectorAll('.main-nav');
+                if (isLoggedIn) {
+                    mainNavs.forEach(nav => nav.style.display = 'none');
+                    dashboardNavLink.style.display = 'block';
+                    logoutLink.style.display = 'block';
+                } else {
+                    mainNavs.forEach(nav => nav.style.display = 'block');
+                    dashboardNavLink.style.display = 'none';
+                    logoutLink.style.display = 'none';
+                }
+            }
+
+            allSections.forEach(section => section.style.display = 'none');
+            showSection('#sectionhome', true);
+            updateNavForLoginState();
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.dataset.target;
+                    if(targetId) showSection(targetId);
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                });
+            });
+
+            authTriggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if(isLoggedIn) showSection('#sectiondashboard');
+                    else showSection('#sectionlogin');
+                });
+            });
+
+            simulatedLoginButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    isLoggedIn = true;
+                    const nameInput = button.closest('form').querySelector('input[placeholder="Full Name"]');
+                    const guestName = nameInput && nameInput.value ? nameInput.value.split(' ')[0] : 'Guest';
+                    document.getElementById('dashboard-greeting').textContent = `Hello, ${guestName}`;
+                    updateNavForLoginState();
+                    showSection('#sectiondashboard');
+                });
+            });
+            
+            logoutLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                isLoggedIn = false;
+                updateNavForLoginState();
+                showSection('#sectionhome');
+            });
+
+            document.getElementById('show-signup').addEventListener('click', () => {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('signup-form').style.display = 'block';
+            });
+            document.getElementById('show-login').addEventListener('click', () => {
+                document.getElementById('signup-form').style.display = 'none';
+                document.getElementById('login-form').style.display = 'block';
+            });
+
+            const dashboardNavs = document.querySelectorAll('.dashboard-nav-vertical .nav-link');
+            const dashboardContents = document.querySelectorAll('.dashboard-content');
+            let dashboardTransitioning = false;
+
+            dashboardNavs.forEach(nav => {
+                nav.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (dashboardTransitioning) return;
+
+                    const targetDashboardId = `dashboard-${this.dataset.dashboard}`;
+                    const currentActiveContent = document.querySelector('.dashboard-content.active');
+                    const nextContent = document.getElementById(targetDashboardId);
+
+                    if (currentActiveContent === nextContent) return;
+                    
+                    dashboardTransitioning = true;
+                    
+                    dashboardNavs.forEach(n => n.classList.remove('active'));
+                    this.classList.add('active');
+
+                    if (currentActiveContent) {
+                        currentActiveContent.classList.add('is-exiting');
+                        setTimeout(() => {
+                            currentActiveContent.classList.remove('active', 'is-exiting');
+                            if (nextContent) {
+                                nextContent.classList.add('active');
+                            }
+                            dashboardTransitioning = false;
+                        }, 400); 
+                    } else {
+                        if (nextContent) {
+                            nextContent.classList.add('active');
+                        }
+                        dashboardTransitioning = false;
+                    }
+                });
+            });
+            
+            // Booking Flow Logic
+            document.querySelectorAll('.view-hotel-details').forEach(button => {
+                button.addEventListener('click', () => showSection('#sectionhoteldetails'));
+            });
+            document.querySelector('.back-to-dashboard').addEventListener('click', () => showSection('#sectiondashboard'));
+             document.getElementById('checkout-back-button').addEventListener('click', () => showSection('#sectionhoteldetails'));
+            document.getElementById('booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showSection('#sectioncheckout');
+            });
+            document.getElementById('payment-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showSection('#sectionconfirmation');
+            });
+            document.getElementById('view-my-bookings').addEventListener('click', () => {
+                showSection('#sectiondashboard');
+                document.querySelector('.dashboard-nav-vertical .nav-link[data-dashboard="mybookings"]').click();
+            });
+            document.getElementById('book-another-stay').addEventListener('click', () => {
+                 showSection('#sectiondashboard');
+            });
+        });
+    </script>
+</body>
+</html>
+
